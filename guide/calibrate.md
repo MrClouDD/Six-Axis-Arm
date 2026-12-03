@@ -7,6 +7,9 @@ published: false
 
 # 4. Calibrate
 
+> **DRAFT: not yet checked on the arm. Do not follow these steps.**
+{: .warning }
+
 Calibration moves each joint to its limit switch so the app knows where every joint is. Do it every
 time the arm is powered on, before jogging or running a program.
 <!-- CONFIRM: calibrate at every power-on? -->

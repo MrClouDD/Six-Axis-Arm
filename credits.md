@@ -27,7 +27,7 @@ the guide needs them, it links to Annin Robotics' own pages.
 - fixes to three firmware bugs found during hardware testing (jog speed ignored, stale encoder
   counts after calibration, and an inverted positive soft-limit check).
 
-Chris Annin also helped diagnose the unplugged OPTO jumper described in the
+Chris Annin pointed to the unplugged OPTO jumper that stopped five joints from calibrating, as described in the
 [engineering story]({{ '/story/' | relative_url }}#four-hardware-faults).
 
 ## Acknowledgments
@@ -52,4 +52,4 @@ design to a step-by-step plan to test-driven code. I ran every hardware test on 
 
 © 2026 Ajitesh Sandhu. Text and photos are licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may reuse them with credit. All
-photos and diagrams on this site are my own.
+photos and diagrams on these pages are my own.

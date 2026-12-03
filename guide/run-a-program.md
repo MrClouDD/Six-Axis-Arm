@@ -7,6 +7,9 @@ published: false
 
 # 6. Run the demo program
 
+> **DRAFT: not yet checked on the arm. Do not follow these steps.**
+{: .warning }
+
 `PickV3.ar4` picks up a block and carries it to the end of the board the arm is mounted on. The pick
 and drop-off spots are marked on the board.
 
@@ -23,7 +26,8 @@ and drop-off spots are marked on the board.
 
 1. On the **Main Controls** tab, type `PickV3.ar4` in **Program:** and click **Load**.
    <!-- CONFIRM: is Load the right way to open PickV3.ar4 (or a file dialog)? -->
-2. Click **▶** to run. The program first moves the arm to its home position, then runs every move
+2. Click **▶** to run. <!-- CONFIRM: are the run/stop/FWD/REV controls shown as these symbols or as icons on the lab PC? -->
+   The program first moves the arm to its home position, then runs every move
    at speed 40.
 3. Click **⬛** to stop. **FWD** and **REV** step through the program one line at a time, which is a
    safe way to watch each move.

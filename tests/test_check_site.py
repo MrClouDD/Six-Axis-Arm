@@ -146,6 +146,11 @@ class BuiltSite(Tmp):
         write(self.root, "g.html", page("<!-- CONFIRM: which button? -->"))
         self.assertEqual(check_site.confirm_markers(self.root), ["g.html"])
 
+    def test_draft_banner_fails_on_built_page(self):
+        write(self.root, "a.html", page("ok"))
+        write(self.root, "g/index.html", page(f"<blockquote><p>{check_site.DRAFT_BANNER}</p></blockquote>"))
+        self.assertEqual(check_site.draft_pages(self.root), ["g/index.html"])
+
     def test_forbidden_link_fails(self):
         write(self.root, "a.html", page('<a href="https://github.com/Annin-Robotics/ar4-hmi">x</a>'))
         write(self.root, "b.html", page('<a href="https://github.com/MrClouDD/AR4-MK5-Custom">x</a>'))

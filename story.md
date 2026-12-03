@@ -143,8 +143,8 @@ jogging possible, and it also set up the next bug.
 While I was jogging J1 with rapid taps on the controller, the arm kept turning on its own: about
 40° in about 2.8 seconds, until an unrelated command happened to end the motion. E-stop cleared it.
 
-I added a serial trace mode that logs every line sent to and received from the arm, with timestamps
-and the name of the thread that sent it. The trace showed what happened at 18:06:20.890 on
+The serial trace mode I had added the day before logs every line sent to and received from the
+arm, with timestamps and the name of the thread that read it. The trace showed what happened at 18:06:20.890 on
 2026-10-28: a J1 jog **start** was written to the robot **after** its own **stop**. The firmware got
 "start" with nothing left to stop it, and J1 drove from −27° to −67°.
 
@@ -175,7 +175,7 @@ I changed the protocol so that the arm moves only while it keeps hearing "still 
   delays can't cause a runaway.</figcaption>
 </figure>
 
-On the arm, the new jog passed every check: on-screen buttons; Xbox joint, Cartesian and tool jogs;
+On the arm, the new jog passed these checks: on-screen buttons; Xbox joint, Cartesian and tool jogs;
 a stress test; E-stop in the middle of a jog; and unplugging USB or going offline during a jog.
 N taps forward and N taps back return a joint to within one motor step.
 
@@ -199,16 +199,16 @@ fixed firmware (8.1.1) is flashed and tested on the arm.
    correct. Fixed in firmware 8.1.1, with a test.
 
 I also added a speed ramp: each jog starts at no more than 10 % speed and reaches full speed over
-its first eight steps. Without it, J1 stalled and lost 13.4° of steps when it started at 100 %.
+its first eight jog slices (short motion segments). Without it, J1 stalled and lost 13.4° of steps when it started at 100 %.
 
 ## How it was tested
 
-- **No automated test touches the real arm.** The 167 automated tests run against fake firmware on
-  a pseudo-terminal, and all of them pass.
+- **No automated test touches the real arm.** All 167 automated tests pass; the serial tests run
+  against fake firmware on a pseudo-terminal.
 - **Characterization tests first.** Before changing anything, I recorded exactly what the old code
   sent and returned. The new serial layer had to reproduce it byte for byte.
 - **The runaway jog is now a test.** It replays the bad message ordering against the fake firmware.
-- **The serial trace** logs every line with timestamps and the thread that sent it. It became the
+- **The serial trace** logs every line with timestamps and the thread that read it. It became the
   main debugging tool.
 - **A powered hardware checklist**, which I ran on the arm myself, with the results logged.
 
@@ -229,7 +229,8 @@ design to a step-by-step plan to test-driven code. I ran every hardware test on 
 **Results**
 
 1. Assembled all six joints, motors, sensors and the wiring harness by hand in about 100 hours.
-2. Traced the J2 to J6 calibration failure to one unplugged OPTO jumper. All six axes now calibrate.
+2. Traced the J2 to J6 calibration failure, with a pointer from Chris Annin, to one unplugged OPTO
+   jumper. All six axes now calibrate.
 3. Replaced stepwise jogging with smooth Xbox control on Linux, guarded by a deadman timer.
 4. Checked the control software with 167 automated tests and a hardware checklist on the arm.
 5. Ran a full pick-and-place program.

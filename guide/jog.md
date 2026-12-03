@@ -7,6 +7,9 @@ published: false
 
 # 5. Jog the arm
 
+> **DRAFT: not yet checked on the arm. Do not follow these steps.**
+{: .warning }
+
 "Jogging" means moving the arm by hand. Start with a low speed.
 
 ## Speed

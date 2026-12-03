@@ -7,6 +7,9 @@ published: false
 
 # 3. Power-on and safety
 
+> **DRAFT: not yet checked on the arm. Do not follow these steps.**
+{: .warning }
+
 ## Before you start
 
 - Clear the board the arm is mounted on. Nothing should be within the arm's reach (675 mm) except

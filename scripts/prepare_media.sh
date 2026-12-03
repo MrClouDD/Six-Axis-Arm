@@ -34,7 +34,6 @@ photo p-007-001.png fault-j5.jpg
 photo p-007-002.png fault-j6.jpg
 photo p-007-003.png fault-opto.jpg
 photo p-011-000.png pick-and-place.jpg
-convert "$tmp/p-006-000.png" -strip -depth 8 "$I/hmi-screenshot.png"
 
 # Diagrams: slides rendered at 200 dpi (2667x1500), then cropped.
 for pg in 5 8 9 10; do pdftoppm -r 200 -png -f "$pg" -l "$pg" "$pdf" "$tmp/slide"; done

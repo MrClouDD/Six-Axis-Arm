@@ -1,0 +1,79 @@
+"""Pins accuracy and credit fixes on the site's Markdown sources (final review, 2026-12-03)."""
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import check_site  # noqa: E402
+
+
+def read(rel: str) -> str:
+    return (ROOT / rel).read_text()
+
+
+def flat(text: str) -> str:
+    return " ".join(text.split())
+
+
+class Credit(unittest.TestCase):
+    def test_no_annin_ui_screenshot_hosted(self):
+        self.assertFalse((ROOT / "assets/images/hmi-screenshot.png").exists())
+        self.assertNotIn("hmi-screenshot", read("assets/provenance.csv"))
+        self.assertNotIn("hmi-screenshot", read("scripts/prepare_media.sh"))
+
+    def test_opto_diagnosis_credited_to_chris_annin(self):
+        home = flat(read("index.md"))
+        self.assertNotIn("I traced it to one unplugged jumper", home)
+        self.assertIn("pointer from Chris Annin", home)
+        self.assertIn("Chris Annin pointed to", flat(read("credits.md")))
+        self.assertIn("with a pointer from Chris Annin", flat(read("story.md")))
+
+    def test_credits_photo_claim_is_scoped(self):
+        credits = flat(read("credits.md"))
+        self.assertNotIn("All photos and diagrams on this site are my own", credits)
+        self.assertIn("All photos and diagrams on these pages are my own", credits)
+
+    def test_provenance_list_not_published(self):
+        self.assertIn("assets/provenance.csv", read("_config.yml"))
+
+
+class Accuracy(unittest.TestCase):
+    def test_ramp_is_in_jog_slices(self):
+        story = flat(read("story.md"))
+        self.assertNotIn("eight steps", story)
+        self.assertIn("eight jog slices", story)
+
+    def test_serial_trace_told_right(self):
+        story = flat(read("story.md"))
+        self.assertNotIn("the thread that sent it", story)
+        self.assertIn("I had added the day before", story)
+
+    def test_no_overbroad_claims(self):
+        home, story = flat(read("index.md")), flat(read("story.md"))
+        self.assertNotIn("comparable industrial arm", home)
+        self.assertNotIn("jogging safe", home)
+        self.assertNotIn("The 167 automated tests run against fake firmware", story)
+        self.assertNotIn("passed every check", story)
+
+
+class Drafts(unittest.TestCase):
+    def draft_pages(self):
+        pages = list((ROOT / "guide").glob("*.md")) + [ROOT / "troubleshooting.md"]
+        return [p for p in pages if re.search(r"^published: false$", p.read_text(), re.M)]
+
+    def test_every_draft_page_shows_the_banner(self):
+        drafts = self.draft_pages()
+        self.assertTrue(drafts)
+        for p in drafts:
+            self.assertIn(check_site.DRAFT_BANNER, flat(p.read_text()), p.name)
+
+    def test_unsupported_draft_steps_are_marked(self):
+        self.assertRegex(read("guide/requirements.md"), r"wmctrl.*CONFIRM")
+        self.assertIn("CONFIRM", read("troubleshooting.md").split("## A limit switch")[1].split("##")[0].split("**Fix:**")[0])
+        self.assertRegex(read("guide/run-a-program.md"), r"▶.*\n?.*CONFIRM|CONFIRM.*▶")
+
+
+if __name__ == "__main__":
+    unittest.main()

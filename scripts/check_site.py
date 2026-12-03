@@ -16,6 +16,7 @@ FOOTER_SENTENCE = (
     "affiliated with or endorsed by Annin Robotics."
 )
 OWNER = "Ajitesh Sandhu"
+DRAFT_BANNER = "DRAFT: not yet checked on the arm. Do not follow these steps."
 CAD_SUFFIXES = {".stl", ".step", ".stp"}
 SKIP_DIRS = {"vendor", "_site", ".git", ".jekyll-cache", ".bundle", ".superpowers"}
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
@@ -103,6 +104,10 @@ def confirm_markers(site: Path) -> list[str]:
     return [rel for rel, html in _pages(site) if "CONFIRM:" in html]
 
 
+def draft_pages(site: Path) -> list[str]:
+    return [rel for rel, html in _pages(site) if DRAFT_BANNER in _visible_text(html)]
+
+
 def forbidden_links(site: Path) -> list[str]:
     return [rel for rel, html in _pages(site) if "AR4-MK5-Custom" in html]
 
@@ -120,7 +125,7 @@ def bad_video_tags(site: Path) -> list[str]:
 
 def main(repo: Path, site: Path) -> int:
     checks = [(f, repo) for f in (cad_files, unlisted_assets, metadata, oversized)]
-    checks += [(f, site) for f in (missing_footer, confirm_markers, forbidden_links, bad_video_tags)]
+    checks += [(f, site) for f in (missing_footer, confirm_markers, draft_pages, forbidden_links, bad_video_tags)]
     failed = False
     for check, root in checks:
         for path in check(root):

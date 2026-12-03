@@ -6,6 +6,9 @@ published: false
 
 # Troubleshooting
 
+> **DRAFT: not yet checked on the arm. Do not follow these steps.**
+{: .warning }
+
 Each entry runs from what you see, to the likely cause, to what to check and how to fix it.
 If the arm ever moves when you didn't ask it to, press **E-stop** first.
 
@@ -18,6 +21,7 @@ If the arm ever moves when you didn't ask it to, press **E-stop** first.
 ## A limit switch doesn't trigger at the far end of a joint's travel (J5)
 - **Likely cause:** the joint isn't reaching the switch. J5's belt is tight by design.
 - **Check:** watch the joint during calibration to see whether it reaches the switch.
+  <!-- CONFIRM: is this the right check? -->
 - **Fix:** <!-- CONFIRM: the exact fix students should apply (the build log says: let the motor skip steps safely so the switch activates). -->
 
 ## "XBOX CONTROLLER NOT RESPONDING - XBOX CONTROL OFF"
