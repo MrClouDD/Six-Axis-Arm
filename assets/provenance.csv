@@ -1,1 +1,21 @@
 path,source,owner
+assets/images/arm-side.jpg,talk slide 1 photo,Ajitesh Sandhu
+assets/images/arm-back.jpg,talk slide 2 photo,Ajitesh Sandhu
+assets/images/build-1.jpg,talk slide 5 photo (left),Ajitesh Sandhu
+assets/images/build-2.jpg,talk slide 5 photo (middle),Ajitesh Sandhu
+assets/images/build-3.jpg,talk slide 5 photo (right),Ajitesh Sandhu
+assets/images/hmi-screenshot.png,talk slide 6 app screenshot,Ajitesh Sandhu
+assets/images/electronics-1.jpg,talk slide 6 electronics box photo (left),Ajitesh Sandhu
+assets/images/electronics-2.jpg,talk slide 6 electronics box photo (right),Ajitesh Sandhu
+assets/images/fault-j2.jpg,talk slide 7 photo (J2),Ajitesh Sandhu
+assets/images/fault-j5.jpg,talk slide 7 photo (J5),Ajitesh Sandhu
+assets/images/fault-j6.jpg,talk slide 7 photo (J6),Ajitesh Sandhu
+assets/images/fault-opto.jpg,talk slide 7 photo (OPTO jumper),Ajitesh Sandhu
+assets/images/pick-and-place.jpg,talk slide 11 photo,Ajitesh Sandhu
+assets/images/diagram-assembly-loop.png,talk slide 5 diagram A (Ajitesh's own),Ajitesh Sandhu
+assets/images/diagram-commissioning.png,talk slide 5 diagram B (Ajitesh's own),Ajitesh Sandhu
+assets/images/diagram-xbox-linux.png,talk slide 8 diagram (Ajitesh's own),Ajitesh Sandhu
+assets/images/diagram-two-paths.png,talk slide 9 diagram (Ajitesh's own),Ajitesh Sandhu
+assets/images/diagram-deadman.png,talk slide 10 diagram (Ajitesh's own),Ajitesh Sandhu
+assets/video/hero.mp4,video ~/Desktop/demo.mp4 00:00:06–00:00:16 cropped 720:720:0:120,Ajitesh Sandhu
+assets/video/hero-poster.jpg,first frame of assets/video/hero.mp4,Ajitesh Sandhu
