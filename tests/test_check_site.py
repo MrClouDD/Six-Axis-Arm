@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import subprocess
 import sys
@@ -161,9 +163,12 @@ class Main(Tmp):
         repo, site = self.root / "repo", self.root / "site"
         write(repo, "assets/provenance.csv", "path,source,owner\n")
         write(site, "index.html", page("ok"))
-        self.assertEqual(check_site.main(repo, site), 0)
-        write(site, "bad.html", page("ok", footer=False))
-        self.assertEqual(check_site.main(repo, site), 1)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(check_site.main(repo, site), 0)
+            write(site, "bad.html", page("ok", footer=False))
+            self.assertEqual(check_site.main(repo, site), 1)
+        self.assertIn("FAIL missing_footer: bad.html", out.getvalue())
 
 
 if __name__ == "__main__":
