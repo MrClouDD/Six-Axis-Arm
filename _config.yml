@@ -4,6 +4,7 @@ description: >-
   as a research platform for Georgia Gwinnett College.
 url: "https://mrcloudd.github.io"
 baseurl: "/six-axis-arm"
+permalink: pretty
 
 remote_theme: just-the-docs/just-the-docs@v0.12.0
 plugins:
