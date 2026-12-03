@@ -1,0 +1,24 @@
+title: A Low-Cost Six-Axis Robot Arm for GGC
+description: >-
+  A six-axis robot arm built by hand from Annin Robotics' open-source AR4 MK5 design,
+  as a research platform for Georgia Gwinnett College.
+url: "https://mrcloudd.github.io"
+baseurl: "/six-axis-arm"
+
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+plugins:
+  - jekyll-remote-theme
+
+search_enabled: true
+heading_anchors: true
+back_to_top: true
+back_to_top_text: "Back to top"
+
+exclude:
+  - scripts
+  - tests
+  - vendor
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
