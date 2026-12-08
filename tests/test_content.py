@@ -28,7 +28,7 @@ class Credit(unittest.TestCase):
         self.assertNotIn("I traced it to one unplugged jumper", home)
         self.assertIn("pointer from Chris Annin", home)
         self.assertIn("Chris Annin pointed to", flat(read("credits.md")))
-        self.assertIn("with a pointer from Chris Annin", flat(read("story.md")))
+        self.assertIn("Chris Annin pointed to the unplugged OPTO jumper", flat(read("story.md")))
 
     def test_credits_photo_claim_is_scoped(self):
         credits = flat(read("credits.md"))

@@ -10,7 +10,7 @@ permalink: /story/
 
 The AR4 MK5 is an open-source, desktop-sized six-axis robot arm designed by Chris Annin of Annin
 Robotics. I built one for Georgia Gwinnett College from its parts, commissioned it, and then
-rebuilt part of its control software. This page tells that story in detail.
+rebuilt part of its control software.
 
 <details open markdown="block">
   <summary>Contents</summary>
@@ -37,8 +37,8 @@ measurements. \*Dealer estimates; FANUC does not publish prices. †Excludes 3D-
 power supply. Sources: Annin Robotics *AR4 MK5 Robot Manual*; Source Robotics PAROL6 kit page;
 Grab A Robot FANUC price guide (2026).
 
-**Cost to GGC:** about $2,000 per arm. The kits came to about $2,750, which includes most of a
-second arm. Tools and supplies are reusable and not counted.
+GGC paid about $2,000 per arm. The kits came to about $2,750, which covers most of a second arm.
+Tools and supplies can be reused, so I didn't count them.
 
 ### Six axes, like a human arm
 
@@ -101,8 +101,6 @@ back to the Teensy.
 
 ## Four hardware faults
 
-Every fault below was traced back from a symptom to its physical cause.
-
 <div class="photo-row">
   <img src="{{ '/assets/images/fault-j2.jpg' | relative_url }}" alt="The J2 shoulder joint">
   <img src="{{ '/assets/images/fault-j5.jpg' | relative_url }}" alt="The J5 wrist with its belt exposed">
@@ -117,7 +115,7 @@ Every fault below was traced back from a symptom to its physical cause.
 | **J6, wrist rotation** | The shaft key was too large for the servo gripper. | Filed the key down by hand until the gripper fit. |
 | **Drivers, OPTO jumper** | J1 calibrated, but J2 through J6 would not. | Chris Annin pointed to the unplugged OPTO jumper. It carries the 3.3 V reference to every later driver. Once it was reconnected, all six axes calibrated. |
 
-**Lesson:** when many joints fail at once, look first for the one part they all share.
+When many joints fail at once, look first for the one part they all share.
 
 ## Smooth controller jogging on Linux
 
@@ -135,9 +133,8 @@ The layer also reconnects automatically.
   <figcaption>How each version reads the Xbox controller.</figcaption>
 </figure>
 
-**The key difference:** the older Linux code sent one finite step per press. The Windows code sends
-an open-ended jog: a start when you press and a stop when you release. That pair made smooth
-jogging possible, and it also set up the next bug.
+The Windows code sends an open-ended jog instead: a start when you press and a stop when you
+release. That pair made smooth jogging possible, and it also set up the next bug.
 
 ## The runaway jog
 
@@ -155,12 +152,10 @@ arm, with timestamps and the name of the thread that read it. The trace showed w
   Under rapid input, the STOP overtakes its own START.</figcaption>
 </figure>
 
-**Lesson:** a protocol that keeps moving until someone tells it to stop fails dangerously when a
-message gets lost or arrives out of order.
-
 ## The fix: a keep-alive deadman
 
-I changed the protocol so that the arm moves only while it keeps hearing "still holding."
+The old protocol kept moving until something told it to stop, so one lost or late message could
+leave the arm running. I changed it so the arm moves only while it keeps hearing "still holding."
 
 - While you hold a jog, the app sends a keep-alive every **100 ms**.
 - If the firmware hears no keep-alive for **300 ms**, it stops the arm by itself. Any other message
@@ -180,8 +175,8 @@ On the arm, the new jog passed these checks: on-screen buttons; Xbox joint, Cart
 a stress test; E-stop in the middle of a jog; and unplugging USB or going offline during a jog.
 N taps forward and N taps back return a joint to within one motor step.
 
-**Known limitation:** when the Xbox controller is switched off, the arm keeps moving briefly, until
-Bluetooth reports the disconnect.
+One gap remains: if the Xbox controller is switched off mid-jog, the arm keeps moving briefly
+until Bluetooth reports the disconnect.
 
 ## Three firmware bugs found on the arm
 
@@ -204,39 +199,30 @@ its first eight jog slices (short motion segments). Without it, J1 stalled and l
 
 ## How it was tested
 
-- **No automated test touches the real arm.** All 167 automated tests pass; the serial tests run
-  against fake firmware on a pseudo-terminal.
-- **Characterization tests first.** Before changing anything, I recorded exactly what the old code
-  sent and returned. The new serial layer had to reproduce it byte for byte.
-- **The runaway jog is now a test.** It replays the bad message ordering against the fake firmware.
-- **The serial trace** logs every line with timestamps and the thread that read it. It became the
-  main debugging tool.
-- **A powered hardware checklist**, which I ran on the arm myself, with the results logged.
+None of the 167 automated tests touch the real arm. The serial tests run against fake firmware on
+a pseudo-terminal. Before changing anything, I recorded exactly what the old code sent and
+received, and the new serial layer had to match it byte for byte. The runaway jog is one of the
+tests now: it replays the bad message order against the fake firmware.
 
-**Where hardware beat the tests:** the fake firmware could not reveal the speed bug, the stale
-encoders or the stall at 100 %. Testing on the arm found all three, and the serial trace made each
-one diagnosable.
+Once the tests passed, I worked through a checklist on the powered arm and logged the results. The
+arm still found things the fake firmware couldn't: the speed bug, the stale encoders and the stall
+at 100 %. The serial trace, which logs every line with timestamps and the thread that read it, is
+how I tracked down each one.
 
 I built the software changes with Claude Code, an AI coding assistant, working from a written
 design to a step-by-step plan to test-driven code. I ran every hardware test on the arm myself.
 
-## Results and future work
+## Where it stands
 
 <figure>
   <img src="{{ '/assets/images/pick-and-place.jpg' | relative_url }}" alt="The arm on a lab bench, running its pick-and-place program" style="max-height: 480px;">
   <figcaption>The arm running its pick-and-place program.</figcaption>
 </figure>
 
-**Results**
+The arm now calibrates on all six axes, jogs smoothly from an Xbox controller on Linux, and runs a
+full pick-and-place program.
 
-1. Assembled all six joints, motors, sensors and the wiring harness by hand in about 100 hours.
-2. Traced the J2 to J6 calibration failure, with a pointer from Chris Annin, to one unplugged OPTO
-   jumper. All six axes now calibrate.
-3. Replaced stepwise jogging with smooth Xbox control on Linux, guarded by a deadman timer.
-4. Checked the control software with 167 automated tests and a hardware checklist on the arm.
-5. Ran a full pick-and-place program.
-
-**Future work**
+Next:
 
 - A repeatability test against Annin's 0.25 mm spec, using a simplified ISO 9283 method: five
   poses, 30 cycles, then one added variable (speed).
@@ -244,5 +230,5 @@ design to a step-by-step plan to test-driven code. I ran every hardware test on 
 - Vision teleoperation.
 - A second arm from the spare parts on hand.
 
-**Main lesson:** the hard part was not any single fix. It was learning to trace a symptom back to its
-physical cause.
+The hard part was not any single fix. It was learning to trace a symptom back to its physical
+cause.
