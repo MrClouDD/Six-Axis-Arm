@@ -1,0 +1,16 @@
+// The arm's colors: forest-green covers, brushed aluminum, black cable sleeving.
+$arm-green: #1e5e43;
+$arm-green-dark: #174a35;
+$arm-charcoal: #1b1d1f;
+$arm-text: #2b2e31;
+$arm-aluminum: #eef0f2;
+$arm-divider: #c9cdd1;
+
+$body-heading-color: $arm-charcoal;
+$body-text-color: $arm-text;
+$link-color: $arm-green;
+$nav-child-link-color: $arm-text;
+$sidebar-color: $arm-aluminum;
+$btn-primary-color: $arm-green;
+$feedback-color: darken($arm-aluminum, 3%);
+$border-color: $arm-divider;
