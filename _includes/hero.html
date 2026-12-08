@@ -1,5 +1,14 @@
-<video class="hero-video" autoplay loop muted playsinline
+<video class="hero-video" id="hero-video" autoplay loop muted playsinline
        poster="{{ '/assets/video/hero-poster.jpg' | relative_url }}"
        aria-label="The arm running its pick-and-place program">
   <source src="{{ '/assets/video/hero.mp4' | relative_url }}" type="video/mp4">
 </video>
+<script>
+  // Visitors who turn off motion in their system settings see the still poster instead.
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var v = document.getElementById("hero-video");
+    v.removeAttribute("autoplay");
+    v.pause();
+    v.controls = true;
+  }
+</script>

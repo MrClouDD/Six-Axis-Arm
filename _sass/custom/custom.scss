@@ -47,6 +47,18 @@ figure {
   font-size: 0.8rem;
 }
 
+.footer-note {
+  font-size: 0.85rem;
+  color: $arm-muted;
+}
+
+// Guide pages: match the showcase pages' type.
+.side-bar .site-title {
+  font-size: 1.15rem !important;
+  font-weight: 650;
+  color: $arm-charcoal;
+}
+
 // ---------- Showcase pages (home, story, credits) ----------
 
 .showcase-page {
@@ -290,7 +302,8 @@ figure {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
-  padding: 1.5rem 0;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
 
   div {
     border-left: 3px solid $arm-green;
@@ -372,7 +385,7 @@ figure {
 
 .about {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
   gap: 2rem;
   align-items: center;
 

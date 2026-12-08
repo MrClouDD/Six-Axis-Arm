@@ -9,6 +9,14 @@ permalink: pretty
 remote_theme: just-the-docs/just-the-docs@v0.12.0
 plugins:
   - jekyll-remote-theme
+  - jekyll-seo-tag
+
+# Link preview picture when the site is shared.
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/arm-side.jpg
 
 color_scheme: arm
 search_enabled: true
