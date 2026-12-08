@@ -1,61 +1,426 @@
-.hero-video {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  max-height: 36vh;
-  aspect-ratio: 1 / 1;
-  margin-left: auto;
-  margin-right: auto;
-  border-radius: 6px;
-  margin-bottom: 1rem;
-  background: #222;
-}
+// Site styles. Palette: see _sass/color_schemes/arm.scss.
+$arm-green: #1e5e43;
+$arm-green-dark: #174a35;
+$arm-charcoal: #1b1d1f;
+$arm-text: #2b2e31;
+$arm-muted: #5b6168;
+$arm-aluminum: #eef0f2;
+$arm-divider: #c9cdd1;
+$wide: 1100px;
+$prose: 760px;
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 0.75rem;
-  margin: 1rem 0 1.25rem;
+// ---------- Shared ----------
 
-  div {
-    border-left: 3px solid #1f6b4a;
-    padding: 0.25rem 0.75rem;
-  }
+figure {
+  margin: 1.5rem 0;
 
-  strong {
+  img {
     display: block;
-    font-size: 1.5rem;
-    line-height: 1.2;
+    max-width: 100%;
+    border-radius: 6px;
   }
 
-  span {
+  figcaption {
+    margin-top: 0.5rem;
     font-size: 0.85rem;
-    color: #5c5962;
+    color: $arm-muted;
   }
 }
 
 .photo-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin: 1.25rem 0;
 
   img {
     width: 100%;
-    border-radius: 4px;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
   }
 }
 
-figure {
-  margin: 1rem 0;
+.site-footer a,
+.built-with {
+  font-size: 0.8rem;
+}
 
-  img {
-    max-width: 100%;
-    border-radius: 4px;
+// ---------- Showcase pages (home, story, credits) ----------
+
+.showcase-page {
+  background: #fff;
+  color: $arm-text;
+  font-size: 1rem;
+  line-height: 1.6;
+
+  h1, h2, h3 {
+    color: $arm-charcoal;
+    font-weight: 650;
+    letter-spacing: -0.01em;
   }
 
-  figcaption {
+  a {
+    color: $arm-green;
+  }
+}
+
+.showcase-wrap {
+  max-width: $wide;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.prose {
+  max-width: $prose;
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+
+  h1 {
+    font-size: 2.25rem;
+    line-height: 1.15;
+    margin: 0 0 1rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    margin: 2.75rem 0 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid $arm-divider;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    margin: 1.75rem 0 0.5rem;
+  }
+
+  .table-wrapper {
+    margin: 1.25rem 0;
+    border: 1px solid $arm-divider;
+    border-radius: 6px;
+    box-shadow: none;
+  }
+
+  table {
+    font-size: 0.9rem;
+  }
+
+  th {
+    background: $arm-aluminum;
+    color: $arm-charcoal;
+  }
+
+  th,
+  td {
+    border-color: $arm-divider;
+  }
+
+  details {
+    margin: 1rem 0 0.5rem;
+    padding: 0.75rem 1rem;
+    background: $arm-aluminum;
+    border-radius: 6px;
+
+    summary {
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: $arm-muted;
+    }
+
+    ul {
+      margin: 0.5rem 0 0;
+    }
+  }
+}
+
+// Top bar
+.topbar {
+  background: $arm-charcoal;
+  color: #fff;
+}
+
+.topbar-inner {
+  max-width: $wide;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.showcase-page .topbar-brand {
+  color: #fff;
+  font-weight: 650;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.topbar-nav {
+  display: flex;
+  gap: 1.25rem;
+
+  a {
+    text-decoration: none;
+    font-size: 0.95rem;
+
+    &:hover,
+    &[aria-current="page"] {
+      color: #fff;
+      box-shadow: inset 0 -2px 0 $arm-green;
+    }
+  }
+}
+
+.showcase-page .topbar-nav a {
+  color: #d5d9dd;
+
+  &:hover,
+  &[aria-current="page"] {
+    color: #fff;
+  }
+}
+
+// Buttons on showcase pages
+.showcase-page .btn {
+  border-radius: 6px;
+  padding: 0.55rem 1.1rem;
+  font-weight: 600;
+}
+
+.showcase-page .btn-primary {
+  background: $arm-green;
+  border-color: $arm-green;
+  color: #fff;
+
+  &:hover {
+    background: $arm-green-dark;
+  }
+}
+
+.showcase-page .btn-ghost {
+  background: transparent;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+}
+
+// Footer
+.showcase-footer {
+  margin-top: 3rem;
+  padding: 1.75rem 0 2.25rem;
+  background: $arm-aluminum;
+  border-top: 1px solid $arm-divider;
+  font-size: 0.85rem;
+  color: $arm-muted;
+
+  p {
+    margin: 0 0 0.5rem;
+  }
+}
+
+// ---------- Home page ----------
+
+.hero {
+  background: $arm-charcoal;
+  color: #fff;
+  padding: 2.5rem 0 3rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  background: #2a2d30;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.06);
+}
+
+.hero-kicker {
+  margin: 0 0 0.5rem;
+  color: #8fc2a9;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.showcase-page .hero h1 {
+  color: #fff;
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin: 0 0 1rem;
+}
+
+.hero-lede {
+  color: #d5d9dd;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  margin: 0 0 1.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.stat-strip {
+  background: $arm-aluminum;
+  border-bottom: 1px solid $arm-divider;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.5rem 0;
+
+  div {
+    border-left: 3px solid $arm-green;
+    padding: 0.1rem 0 0.1rem 0.9rem;
+  }
+
+  strong {
+    display: block;
+    font-size: 1.7rem;
+    line-height: 1.2;
+    color: $arm-charcoal;
+  }
+
+  span {
     font-size: 0.85rem;
-    color: #5c5962;
+    color: $arm-muted;
+  }
+}
+
+.home-section {
+  padding-top: 2.75rem;
+
+  h2 {
+    font-size: 1.6rem;
+    margin: 0 0 1.25rem;
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid $arm-divider;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: $arm-aluminum;
+    border-bottom: 1px solid $arm-divider;
+  }
+
+  img.contain {
+    object-fit: contain;
+    background: #fbfbfa;
+  }
+
+  .card-body {
+    padding: 1rem 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .card-link {
+    margin-top: auto;
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 2rem;
+  align-items: center;
+
+  img {
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  p {
+    margin: 0 0 0.75rem;
+  }
+}
+
+// ---------- Phones and small tablets ----------
+
+@media (max-width: 760px) {
+  .hero {
+    padding: 1.5rem 0 2rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .hero-video {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .showcase-page .hero h1 {
+    font-size: 2rem;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards,
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar-nav {
+    gap: 1rem;
+  }
+
+  .prose h1 {
+    font-size: 1.9rem;
   }
 }

@@ -1,6 +1,7 @@
 ---
 title: Credits & license
 nav_order: 5
+layout: showcase
 permalink: /credits/
 ---
 

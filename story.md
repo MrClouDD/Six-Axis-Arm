@@ -1,6 +1,7 @@
 ---
 title: Engineering story
 nav_order: 2
+layout: showcase
 permalink: /story/
 ---
 
