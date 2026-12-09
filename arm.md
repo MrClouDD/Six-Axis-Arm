@@ -20,14 +20,14 @@ it from parts, commissioned it, and then rebuilt part of its control software.
     <p class="did-title">Hardware</p>
     <ul>
       <li><a href="#the-build">Built all six joints by hand in about 100 hours</a></li>
-      <li><a href="#four-hardware-faults">Fixed four hardware faults: J2, J5, J6 and the OPTO jumper</a></li>
+      <li><a href="#four-hardware-faults">Fixed four hardware faults: J2, J5, J6, and the OPTO jumper after a pointer from Chris Annin</a></li>
       <li><a href="#the-build">Commissioned and calibrated every axis</a></li>
     </ul>
     <p class="did-title">Software</p>
     <ul>
       <li><a href="#smooth-controller-jogging-on-linux">Brought smooth Xbox-controller jogging to Linux</a></li>
       <li><a href="#the-runaway-jog">Found a runaway-jog race with a serial trace and fixed it with a keep-alive deadman</a></li>
-      <li><a href="#three-firmware-bugs-found-on-the-arm">Fixed three firmware bugs, backed by 167 automated tests</a></li>
+      <li><a href="#three-firmware-bugs-found-on-the-arm">Fixed three firmware bugs found while testing on the arm</a></li>
     </ul>
   </div>
 </div>

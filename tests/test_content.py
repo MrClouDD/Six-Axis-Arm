@@ -130,3 +130,10 @@ class Structure(unittest.TestCase):
         skills = next(line for line in arm.splitlines() if line.startswith("Skills"))
         self.assertIn("C++", skills)
         self.assertIn("Python", skills)
+
+    def test_summary_claims_match_body(self):
+        arm = read("arm.md")
+        self.assertNotIn("backed by 167", arm)
+        faults = next(line for line in arm.splitlines() if "four hardware faults" in line.lower()
+                      and "<li>" in line)
+        self.assertIn("Chris Annin", faults)
