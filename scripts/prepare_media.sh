@@ -2,7 +2,7 @@
 # Regenerates assets/images from the talk PDF. Only Ajitesh's own photos and diagrams are
 # extracted (see assets/provenance.csv); never add images from the Annin AR4 MK5 manual.
 # Usage: scripts/prepare_media.sh TALK_PDF
-#        scripts/prepare_media.sh --video INPUT_VIDEO START END [CROP]
+#        scripts/prepare_media.sh --video INPUT_VIDEO START END [CROP] [NAME]   (NAME defaults to hero)
 #          e.g. --video demo.mp4 00:00:06 00:00:16 720:720:0:120   (CROP = ffmpeg crop=w:h:x:y)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -10,11 +10,11 @@ I=assets/images; V=assets/video; mkdir -p "$I" "$V"
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 
 if [ "${1:-}" = "--video" ]; then
-  in=$2; start=$3; end=$4; crop=${5:+crop=$5,}
+  in=$2; start=$3; end=$4; crop=${5:+crop=$5,}; name=${6:-hero}
   ffmpeg -y -loglevel error -ss "$start" -to "$end" -i "$in" -an -map_metadata -1 \
-    -vf "${crop}scale=-2:720" -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p -movflags +faststart "$V/hero.mp4"
-  ffmpeg -y -loglevel error -i "$V/hero.mp4" -frames:v 1 -map_metadata -1 "$tmp/poster.png"
-  convert "$tmp/poster.png" -strip -quality 82 "$V/hero-poster.jpg"
+    -vf "${crop}scale=-2:'min(720,ih)'" -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p -movflags +faststart "$V/$name.mp4"
+  ffmpeg -y -loglevel error -i "$V/$name.mp4" -frames:v 1 -map_metadata -1 "$tmp/poster.png"
+  convert "$tmp/poster.png" -strip -quality 82 "$V/$name-poster.jpg"
   exit 0
 fi
 

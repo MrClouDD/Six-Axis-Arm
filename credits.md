@@ -36,7 +36,7 @@ Chris Annin pointed to the unplugged OPTO jumper that stopped five joints from c
 - Dr. Keith Erickson, research advisor
 - Dr. Jennell M. Talley and Dr. Misael Romero-Reyes, for lab space
 - Ms. Gonzales and the GGC Media Lab, for printing parts
-- The STEC x500 minigrant and STEC 4500 grant, for funding
+- The STEC x500 minigrant and STEC 4500, for funding
 
 ## Tools
 

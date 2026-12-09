@@ -20,6 +20,11 @@ kit and wrote its PID controller myself. I didn't know anything about controller
 took months of work to get it balancing. After that, Dr. Erickson and I set up
 a STEC 4500 undergraduate research project for me to build this arm.
 
+<div class="photo-row">
+  <img src="{{ '/assets/images/rover.jpg' | relative_url }}" alt="The Runt Rover on a desk, with a Raspberry Pi, motor drivers and a camera mounted on top">
+  <video src="{{ '/assets/video/balancer-1.mp4' | relative_url }}" poster="{{ '/assets/video/balancer-1-poster.jpg' | relative_url }}" controls muted playsinline loop preload="none" aria-label="The self-balancing robot holding itself upright on two wheels"></video>
+</div>
+
 <details open markdown="block">
   <summary>Contents</summary>
   {: .text-delta }
@@ -97,8 +102,8 @@ Then each joint was commissioned using the checks in Chapter 8 of the manual:
 Commands flow from a PC app to the arm's controllers over USB:
 
 1. **PC app**: Annin's Python app, about 20,000 lines. It sends each move to the Teensy over USB.
-2. **Teensy 4.1**: the brain. Its C++ firmware, about 7,500 lines, works out each motor's steps.
-3. **Six stepper drivers**: the muscles. Each one turns step pulses into power for one motor.
+2. **Teensy 4.1**: the main controller. Its C++ firmware, about 7,500 lines, works out each motor's steps.
+3. **Six stepper drivers**: each one turns step pulses into power for one motor.
 4. **Six stepper motors**: a gearbox adds torque, and the encoder confirms each move.
 
 An **Arduino Nano** on its own USB link drives the servo gripper. Encoders and homing sensors report
@@ -120,12 +125,10 @@ back to the Teensy.
 
 | Where | Problem | Fix |
 |:--|:--|:--|
-| **J2, shoulder** | The tension ring was in the wrong orientation. | Disassembled the joint and reinstalled it with the ring flipped. |
+| **J2, shoulder** | The J2 Hall-effect sensor had no way to reach its magnet. The tension ring was in the wrong orientation. | Disassembled the joint and reinstalled it with the ring flipped. |
 | **J5, wrist bend** | The belt was very hard to install (tight by design). Then the limit switch did not trigger at the joint's far end. | Fitted the belt with steady force. Let the motor skip steps safely so the limit switch activates correctly. |
 | **J6, wrist rotation** | The shaft key was too large for the servo gripper. | Filed the key down by hand until the gripper fit. |
 | **Drivers, OPTO jumper** | J1 calibrated, but J2 through J6 would not. | Chris Annin pointed to the unplugged OPTO jumper. It carries the 3.3 V reference to every later driver. Once it was reconnected, all six axes calibrated. |
-
-When many joints fail at once, look first for the one part they all share.
 
 ## Smooth controller jogging on Linux
 
@@ -144,7 +147,7 @@ The layer also reconnects automatically.
 </figure>
 
 The Windows code sends an open-ended jog instead: a start when you press and a stop when you
-release. That pair made smooth jogging possible, and it also set up the next bug.
+release. That made smooth jogging possible. It also caused the next bug.
 
 ## The runaway jog
 
@@ -152,8 +155,8 @@ While I was jogging J1 with rapid taps on the controller, the arm kept turning o
 40° in about 2.8 seconds, until an unrelated command happened to end the motion. E-stop cleared it.
 
 It was scary the first time I watched it keep going in one direction. I thought the arm would tear
-itself apart. On some joints it stopped on its own, but I only let it get that far once or twice, to
-see whether it would. After that I slowly started triggering the runaway on purpose so I could
+itself apart. On some joints it stopped on its own at the joint limit set in the firmware, but I only
+let it get that far once or twice, to see whether it would. After that I slowly started triggering the runaway on purpose so I could
 diagnose it.
 
 The serial trace mode I had added the day before logs every line sent to and received from the
@@ -182,8 +185,7 @@ leave the arm running. I changed it so the arm moves only while it keeps hearing
 
 <figure>
   <img src="{{ '/assets/images/diagram-deadman.png' | relative_url }}" alt="Timeline: during a normal hold, keep-alives arrive every 100 ms and the arm stops 300 ms after they end; if the program freezes or the cable is unplugged, the arm stops 300 ms later even though the stick is still held">
-  <figcaption>Motion now needs continuous confirmation. Silence means stop, so message order and
-  delays can't cause a runaway.</figcaption>
+  <figcaption>The arm stops 300 ms after the keep-alives stop, whatever the reason.</figcaption>
 </figure>
 
 On the arm, the new jog passed these checks: on-screen buttons; Xbox joint, Cartesian and tool jogs;
@@ -248,6 +250,3 @@ Planned next steps:
 - Adoption by Physics or Pre-engineering, or for automating repetitive experiments.
 - Vision teleoperation.
 - A second arm from the spare parts on hand.
-
-The hard part was not any single fix. It was learning to trace a symptom back to its physical
-cause.
