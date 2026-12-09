@@ -127,9 +127,12 @@ class Structure(unittest.TestCase):
         self.assertNotIn("<details open", arm)
         video = re.search(r"<video[^>]*arm-demo\.mp4[^>]*>", arm).group(0)
         self.assertNotIn("autoplay", video)
-        skills = next(line for line in arm.splitlines() if line.startswith("Skills"))
-        self.assertIn("C++", skills)
-        self.assertIn("Python", skills)
+        self.assertFalse(any(line.startswith("Skills") for line in arm.splitlines()))
+        built = next(line for line in arm.splitlines() if line.startswith("Built with"))
+        for text in ("C++", "Python", "Claude Code"):
+            self.assertIn(text, built)
+        self.assertTrue(any(line.startswith("My part") for line in arm.splitlines()))
+        self.assertIn("PID controller myself in C++", flat(read("earlier-robots.md")))
 
     def test_summary_claims_match_body(self):
         arm = read("arm.md")

@@ -32,8 +32,11 @@ it from parts, commissioned it, and then rebuilt part of its control software.
   </div>
 </div>
 
-Skills: C++ (Teensy firmware) · Python · serial protocols · threading · Linux · test-driven
-development · mechanical assembly · calibration
+Built with: C++ (Teensy firmware) · Python (control app) · Linux · Claude Code (AI coding assistant)
+{: .skills }
+
+My part: mechanical assembly · calibration · hardware debugging · reading serial traces · testing on
+the real arm
 {: .skills }
 
 <details markdown="block">

@@ -23,7 +23,7 @@ my controller. That was more of a toy. I realized it had limited movement and li
 
 In the spring 2026 semester, under Dr. Erickson, I built a self-balancing robot from a
 [Makeblock mBot Ultimate](https://www.makeblock.com/pages/mbot-ultimate-robotics-kit) kit and wrote
-its PID controller myself. I didn't understand the physics, and the student who worked on it the
+its PID controller myself in C++. I didn't understand the physics, and the student who worked on it the
 semester before me couldn't get it to work. I had to learn by feel how each PID constant affected
 the robot. Eventually I made the built-in filter stronger and overvolted the motors so it would catch
 itself fast enough. It took months of work to get it balancing.
