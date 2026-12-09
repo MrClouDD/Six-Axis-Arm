@@ -12,18 +12,8 @@ The AR4 MK5 is an open-source, desktop-sized six-axis robot arm designed by Chri
 Robotics. I built one for Georgia Gwinnett College from its parts, commissioned it, and then
 rebuilt part of its control software.
 
-I always wanted to get into robotics. My first robot was a Whippersnapper Runt Rover kit, which I
-built with my own additions (motor drivers, an Arduino Nano and a Raspberry Pi) and coded over a few
-days. That was more of a toy. In the spring 2026 semester, under Dr. Erickson, I built a
-self-balancing robot from a [Makeblock mBot Ultimate](https://www.makeblock.com/pages/mbot-ultimate-robotics-kit)
-kit and wrote its PID controller myself. I didn't know anything about controllers going in, and it
-took months of work to get it balancing. After that, Dr. Erickson and I set up
-a STEC 4500 undergraduate research project for me to build this arm.
-
-<div class="photo-row">
-  <img src="{{ '/assets/images/rover.jpg' | relative_url }}" alt="The Runt Rover on a desk, with a Raspberry Pi, motor drivers and a camera mounted on top">
-  <video src="{{ '/assets/video/balancer-1.mp4' | relative_url }}" poster="{{ '/assets/video/balancer-1-poster.jpg' | relative_url }}" controls muted playsinline loop preload="none" aria-label="The self-balancing robot holding itself upright on two wheels"></video>
-</div>
+I built it as a STEC 4500 undergraduate research project with Dr. Erickson, after two
+[smaller robots]({{ '/earlier-robots/' | relative_url }}).
 
 <details open markdown="block">
   <summary>Contents</summary>

@@ -77,3 +77,14 @@ class Drafts(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Structure(unittest.TestCase):
+    def test_earlier_robots_page(self):
+        page = flat(read("earlier-robots.md"))
+        for text in ("Runt Rover", "summer 2025", "mBot Ultimate", "overvolt",
+                     "rover.jpg", "balancer-1.mp4", "balancer-2.mp4"):
+            self.assertIn(text, page)
+
+    def test_story_has_no_earlier_robots(self):
+        self.assertNotIn("Runt Rover", read("story.md"))
