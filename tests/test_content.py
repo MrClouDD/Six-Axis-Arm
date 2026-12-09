@@ -96,9 +96,20 @@ class Structure(unittest.TestCase):
     def test_arm_page_sections(self):
         headings = [line.lstrip("#").strip() for line in read("arm.md").splitlines()
                     if line.startswith("#")]
-        order = ["Hardware", "The build", "Four hardware faults", "Software", "The runaway jog"]
+        order = ["Hardware", "The build", "How the arm is controlled", "Four hardware faults",
+                 "Software", "The runaway jog"]
         self.assertEqual([h for h in headings if h in order], order)
 
     def test_joints_table_in_guide(self):
         self.assertIn("Human analogue", read("guide/jog.md"))
         self.assertNotIn("Human analogue", read("arm.md"))
+
+    def test_arm_page_reader_fixes(self):
+        arm = flat(read("arm.md"))
+        self.assertIn("J1, the base", arm)
+        self.assertNotIn("seen from behind", arm)
+
+    def test_balancer_caption(self):
+        page = read("earlier-robots.md")
+        self.assertIn("Perfectly balancing on its own.", page)
+        self.assertNotIn("Driving while balancing", page)

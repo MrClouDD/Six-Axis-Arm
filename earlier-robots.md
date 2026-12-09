@@ -35,7 +35,7 @@ itself fast enough. It took months of work to get it balancing.
 
 <figure>
   <video src="{{ '/assets/video/balancer-2.mp4' | relative_url }}" poster="{{ '/assets/video/balancer-2-poster.jpg' | relative_url }}" controls muted playsinline loop preload="none" aria-label="The self-balancing robot driving across a carpet while staying upright"></video>
-  <figcaption>Driving while balancing.</figcaption>
+  <figcaption>Perfectly balancing on its own.</figcaption>
 </figure>
 
 ## Then the arm

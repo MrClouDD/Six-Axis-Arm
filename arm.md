@@ -14,7 +14,7 @@ with Dr. Erickson, after two [smaller robots]({{ '/earlier-robots/' | relative_u
 it from parts, commissioned it, and then rebuilt part of its control software.
 
 <figure>
-  <img src="{{ '/assets/images/arm-back.jpg' | relative_url }}" alt="The finished arm on its lab bench, seen from behind" style="max-height: 480px;">
+  <img src="{{ '/assets/images/arm-back.jpg' | relative_url }}" alt="The finished arm on its lab bench, seen from its other side" style="max-height: 480px;">
 </figure>
 
 <details open markdown="block">
@@ -76,6 +76,23 @@ Then each joint was commissioned using the checks in Chapter 8 of the manual:
   <figcaption>The commissioning loop, repeated until every joint reads zero at its home position.</figcaption>
 </figure>
 
+### How the arm is controlled
+
+Commands flow from a PC app to the arm's controllers over USB:
+
+1. **PC app**: Annin's Python app, about 20,000 lines. It sends each move to the Teensy over USB.
+2. **Teensy 4.1**: the main controller. Its C++ firmware, about 7,500 lines, works out each motor's steps.
+3. **Six stepper drivers**: each one turns step pulses into power for one motor.
+4. **Six stepper motors**: a gearbox adds torque, and the encoder confirms each move.
+
+An **Arduino Nano** on its own USB link drives the servo gripper. Encoders and homing sensors report
+back to the Teensy.
+
+<div class="photo-row">
+  <img src="{{ '/assets/images/electronics-1.jpg' | relative_url }}" alt="Inside the electronics box: the Teensy 4.1 on its carrier board and terminal blocks">
+  <img src="{{ '/assets/images/electronics-2.jpg' | relative_url }}" alt="Inside the electronics box: the stepper drivers and the Arduino Nano">
+</div>
+
 ### Four hardware faults
 
 <div class="photo-row">
@@ -93,23 +110,6 @@ Then each joint was commissioned using the checks in Chapter 8 of the manual:
 | **Drivers, OPTO jumper** | J1 calibrated, but J2 through J6 would not. | Chris Annin pointed to the unplugged OPTO jumper. It carries the 3.3 V reference to every later driver. Once it was reconnected, all six axes calibrated. |
 
 ## Software
-
-### How the arm is controlled
-
-Commands flow from a PC app to the arm's controllers over USB:
-
-1. **PC app**: Annin's Python app, about 20,000 lines. It sends each move to the Teensy over USB.
-2. **Teensy 4.1**: the main controller. Its C++ firmware, about 7,500 lines, works out each motor's steps.
-3. **Six stepper drivers**: each one turns step pulses into power for one motor.
-4. **Six stepper motors**: a gearbox adds torque, and the encoder confirms each move.
-
-An **Arduino Nano** on its own USB link drives the servo gripper. Encoders and homing sensors report
-back to the Teensy.
-
-<div class="photo-row">
-  <img src="{{ '/assets/images/electronics-1.jpg' | relative_url }}" alt="Inside the electronics box: the Teensy 4.1 on its carrier board and terminal blocks">
-  <img src="{{ '/assets/images/electronics-2.jpg' | relative_url }}" alt="Inside the electronics box: the stepper drivers and the Arduino Nano">
-</div>
 
 ### Smooth controller jogging on Linux
 
@@ -132,7 +132,7 @@ release. That made smooth jogging possible. It also caused the next bug.
 
 ### The runaway jog
 
-While I was jogging J1 with rapid taps on the controller, the arm kept turning on its own: about
+While I was jogging J1, the base joint, with rapid taps on the controller, the arm kept turning on its own: about
 40° in about 2.8 seconds, until an unrelated command happened to end the motion. E-stop cleared it.
 
 It was scary the first time I watched it keep going in one direction. I thought the arm would tear
