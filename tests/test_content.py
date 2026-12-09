@@ -113,3 +113,20 @@ class Structure(unittest.TestCase):
         page = read("earlier-robots.md")
         self.assertIn("Perfectly balancing on its own.", page)
         self.assertNotIn("Driving while balancing", page)
+
+    def test_arm_page_top(self):
+        arm = read("arm.md")
+        headings = [line.lstrip("#").strip() for line in arm.splitlines() if line.startswith("## ")]
+        order = ["Hardware", "Software", "Why this arm", "Where it stands"]
+        self.assertEqual([h for h in headings if h in order], order)
+        self.assertLess(arm.index("arm-demo.mp4"), arm.index("What I did"))
+        self.assertLess(arm.index("What I did"), arm.index("## Hardware"))
+        for anchor in ("#the-build", "#four-hardware-faults", "#smooth-controller-jogging-on-linux",
+                       "#the-runaway-jog", "#three-firmware-bugs-found-on-the-arm"):
+            self.assertIn(f'href="{anchor}"', arm)
+        self.assertNotIn("<details open", arm)
+        video = re.search(r"<video[^>]*arm-demo\.mp4[^>]*>", arm).group(0)
+        self.assertNotIn("autoplay", video)
+        skills = next(line for line in arm.splitlines() if line.startswith("Skills"))
+        self.assertIn("C++", skills)
+        self.assertIn("Python", skills)

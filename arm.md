@@ -13,37 +13,35 @@ Robotics. I built one for Georgia Gwinnett College as a STEC 4500 undergraduate 
 with Dr. Erickson, after two [smaller robots]({{ '/earlier-robots/' | relative_url }}). I assembled
 it from parts, commissioned it, and then rebuilt part of its control software.
 
-<figure>
-  <img src="{{ '/assets/images/arm-back.jpg' | relative_url }}" alt="The finished arm on its lab bench, seen from its other side" style="max-height: 480px;">
-</figure>
+<div class="arm-top">
+  <video src="{{ '/assets/video/arm-demo.mp4' | relative_url }}" poster="{{ '/assets/video/arm-demo-poster.jpg' | relative_url }}" controls muted playsinline loop preload="none" aria-label="The arm running its pick-and-place program on a lab bench"></video>
+  <div class="did">
+    <p class="did-heading">What I did</p>
+    <p class="did-title">Hardware</p>
+    <ul>
+      <li><a href="#the-build">Built all six joints by hand in about 100 hours</a></li>
+      <li><a href="#four-hardware-faults">Fixed four hardware faults: J2, J5, J6 and the OPTO jumper</a></li>
+      <li><a href="#the-build">Commissioned and calibrated every axis</a></li>
+    </ul>
+    <p class="did-title">Software</p>
+    <ul>
+      <li><a href="#smooth-controller-jogging-on-linux">Brought smooth Xbox-controller jogging to Linux</a></li>
+      <li><a href="#the-runaway-jog">Found a runaway-jog race with a serial trace and fixed it with a keep-alive deadman</a></li>
+      <li><a href="#three-firmware-bugs-found-on-the-arm">Fixed three firmware bugs, backed by 167 automated tests</a></li>
+    </ul>
+  </div>
+</div>
 
-<details open markdown="block">
+Skills: C++ (Teensy firmware) · Python · serial protocols · threading · Linux · test-driven
+development · mechanical assembly · calibration
+{: .skills }
+
+<details markdown="block">
   <summary>Contents</summary>
   {: .text-delta }
 - TOC
 {:toc}
 </details>
-
-## Why this arm
-
-The goal was a shared research platform for GGC students, plus hands-on experience building a
-robot from its components. An industrial arm costs more than ten times as much.
-
-| | FANUC LR Mate 200iD/4S (industrial) | AR4 MK5 (this project) | PAROL6 (open-source kit) |
-|:--|:--|:--|:--|
-| Cost | $25,000 to $35,000 new\* | About $2,000 per arm | €2,378.81 kit† |
-| Reach | 550 mm | 675 mm (26.5 in) | 400 mm |
-| Payload | 4 kg | 1.9 kg (4.15 lb) | 1 kg |
-| Repeatability | Not listed | 0.25 mm | 0.2 mm |
-| Weight | Not listed | 12.25 kg (27 lb) | 5.5 kg |
-
-The AR4's reach, payload, repeatability and weight are Annin's published specs, not my
-measurements. \*Dealer estimates; FANUC does not publish prices. †Excludes 3D-printed parts and
-power supply. Sources: Annin Robotics *AR4 MK5 Robot Manual*; Source Robotics PAROL6 kit page;
-Grab A Robot FANUC price guide (2026).
-
-GGC paid about $2,000 per arm. The kits came to about $2,750, which covers most of a second arm.
-Tools and supplies can be reused, so I didn't count them.
 
 ## Hardware
 
@@ -209,6 +207,27 @@ how I tracked down each one.
 
 I built the software changes with Claude Code, an AI coding assistant, working from a written
 design to a step-by-step plan to test-driven code. I ran every hardware test on the arm myself.
+
+## Why this arm
+
+The goal was a shared research platform for GGC students, plus hands-on experience building a
+robot from its components. An industrial arm costs more than ten times as much.
+
+| | FANUC LR Mate 200iD/4S (industrial) | AR4 MK5 (this project) | PAROL6 (open-source kit) |
+|:--|:--|:--|:--|
+| Cost | $25,000 to $35,000 new\* | About $2,000 per arm | €2,378.81 kit† |
+| Reach | 550 mm | 675 mm (26.5 in) | 400 mm |
+| Payload | 4 kg | 1.9 kg (4.15 lb) | 1 kg |
+| Repeatability | Not listed | 0.25 mm | 0.2 mm |
+| Weight | Not listed | 12.25 kg (27 lb) | 5.5 kg |
+
+The AR4's reach, payload, repeatability and weight are Annin's published specs, not my
+measurements. \*Dealer estimates; FANUC does not publish prices. †Excludes 3D-printed parts and
+power supply. Sources: Annin Robotics *AR4 MK5 Robot Manual*; Source Robotics PAROL6 kit page;
+Grab A Robot FANUC price guide (2026).
+
+GGC paid about $2,000 per arm. The kits came to about $2,750, which covers most of a second arm.
+Tools and supplies can be reused, so I didn't count them.
 
 ## Where it stands
 

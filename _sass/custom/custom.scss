@@ -437,3 +437,67 @@ figure {
     font-size: 1.9rem;
   }
 }
+
+// Arm page: video beside the "What I did" summary
+.arm-top {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin: 1.5rem 0 1rem;
+
+  video {
+    display: block;
+    width: 100%;
+    border-radius: 6px;
+    background: #1B1D1F;
+  }
+}
+
+.did {
+  background: #EEF0F2;
+  border-top: 3px solid #1E5E43;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+
+  .did-heading {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1B1D1F;
+  }
+
+  .did-title {
+    margin: 0.75rem 0 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #1E5E43;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  li {
+    margin: 0.3rem 0;
+  }
+}
+
+.skills {
+  color: #5B6168;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .arm-top {
+    grid-template-columns: 1fr;
+
+    video {
+      max-width: 320px;
+      margin: 0 auto;
+    }
+  }
+}
