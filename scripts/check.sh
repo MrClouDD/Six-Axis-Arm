@@ -6,5 +6,5 @@ export PATH="$HOME/.local/share/gem/ruby/3.2.0/bin:$PATH"
 python3 -m unittest discover -s tests -q
 JEKYLL_ENV=production bundle exec jekyll build --quiet
 python3 scripts/check_site.py . _site
-bundle exec htmlproofer _site --disable-external --swap-urls '^/six-axis-arm:' --no-enforce-https
+bundle exec htmlproofer _site --disable-external --swap-urls '^/Six-Axis-Arm:' --no-enforce-https
 echo "check: all passed"
