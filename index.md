@@ -77,8 +77,8 @@ description: >-
       <p>Ajitesh Sandhu, Department of Mathematics, Georgia Gwinnett College. Advisor: Dr. Keith
       Erickson. Presented at the 27th CREATES Conference. Funded by the STEC x500 minigrant and the
       STEC 4500 grant.</p>
-      <p>Before the arm, I built a self-balancing robot with Dr. Erickson and wrote its PID controller
-      myself.</p>
+      <p>Before the arm, I built a self-balancing robot from a Makeblock mBot Ultimate kit with
+      Dr. Erickson and wrote its PID controller myself.</p>
       <p><a href="https://github.com/MrClouDD">GitHub</a></p>
     </div>
   </div>
