@@ -14,9 +14,9 @@ with Dr. Erickson, after two [smaller robots]({{ '/earlier-robots/' | relative_u
 it from parts, commissioned it, and then rebuilt part of its control software.
 
 <div class="arm-top">
-  <video src="{{ '/assets/video/arm-demo.mp4' | relative_url }}" poster="{{ '/assets/video/arm-demo-poster.jpg' | relative_url }}" controls muted playsinline loop preload="none" aria-label="The arm running its pick-and-place program on a lab bench"></video>
+  <video width="478" height="720" src="{{ '/assets/video/arm-demo.mp4' | relative_url }}" poster="{{ '/assets/video/arm-demo-poster.jpg' | relative_url }}" controls muted playsinline loop preload="none" aria-label="The arm running its pick-and-place program on a lab bench"></video>
   <div class="did">
-    <p class="did-heading">What I did</p>
+    <h2 class="did-heading">What I did</h2>
     <p class="did-title">Hardware</p>
     <ul>
       <li><a href="#the-build">Built all six joints by hand in about 100 hours</a></li>

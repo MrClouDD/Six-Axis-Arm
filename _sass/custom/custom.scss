@@ -449,6 +449,7 @@ figure {
   video {
     display: block;
     width: 100%;
+    height: auto;
     border-radius: 6px;
     background: #1B1D1F;
   }
@@ -462,6 +463,8 @@ figure {
 
   .did-heading {
     margin: 0 0 0.5rem;
+    padding: 0;
+    border: 0;
     font-size: 1.25rem;
     font-weight: 600;
     color: #1B1D1F;

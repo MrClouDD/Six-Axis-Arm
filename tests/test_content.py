@@ -140,3 +140,12 @@ class Structure(unittest.TestCase):
         faults = next(line for line in arm.splitlines() if "four hardware faults" in line.lower()
                       and "<li>" in line)
         self.assertIn("Chris Annin", faults)
+
+    def test_arm_top_polish(self):
+        arm = read("arm.md")
+        video = re.search(r"<video[^>]*arm-demo\.mp4[^>]*>", arm).group(0)
+        self.assertIn('width="478"', video)
+        self.assertIn('height="720"', video)
+        self.assertRegex(arm, r"<h2[^>]*>What I did</h2>")
+        self.assertFalse((ROOT / "assets/images/arm-back.jpg").exists())
+        self.assertNotIn("arm-back", read("assets/provenance.csv") + read("scripts/prepare_media.sh"))

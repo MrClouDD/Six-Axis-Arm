@@ -23,7 +23,6 @@ pdf=$1
 for pg in 1 2 5 6 7 11; do pdfimages -png -p -f "$pg" -l "$pg" "$pdf" "$tmp/p"; done
 photo() { convert "$tmp/$1" -auto-orient -strip -resize '1600x1600>' -quality 82 "$I/$2"; }
 photo p-001-000.png arm-side.jpg
-photo p-002-000.png arm-back.jpg
 photo p-005-024.png build-1.jpg
 photo p-005-025.png build-2.jpg
 photo p-005-026.png build-3.jpg
