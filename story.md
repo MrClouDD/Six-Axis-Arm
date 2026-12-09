@@ -12,6 +12,11 @@ The AR4 MK5 is an open-source, desktop-sized six-axis robot arm designed by Chri
 Robotics. I built one for Georgia Gwinnett College from its parts, commissioned it, and then
 rebuilt part of its control software.
 
+I always wanted to get into robotics. In the spring 2026 semester I worked on my first robot under
+Dr. Erickson: a self-balancing robot with a PID controller I had to write myself. I didn't know
+anything about controllers going in, but I got it to balance. After that, Dr. Erickson and I set up
+a STEC 4500 undergraduate research project for me to build this arm.
+
 <details open markdown="block">
   <summary>Contents</summary>
   {: .text-delta }
@@ -59,8 +64,10 @@ twisting joint, the forearm, so J6 has no exact match. The AR4 MK5 manual on
 
 The arm has an aluminum frame, with printed covers, spacers and mounts from the GGC Media Lab. Each
 joint is driven by a stepper motor with a gearbox and an encoder, and Hall-effect sensors and limit
-switches give each joint a known home position. Assembly took about 100 hours by hand, and it was my
-first robot build.
+switches give each joint a known home position. Assembly took about 100 hours by hand.
+
+A lot of the build was pushing through the fear that the arm wouldn't work. The J2 joint and the J5
+timing belt were the hardest parts, and after those it was one problem after another.
 
 <div class="photo-row">
   <img src="{{ '/assets/images/build-1.jpg' | relative_url }}" alt="The arm's base and electronics box on the lab bench early in the build">
@@ -140,6 +147,11 @@ release. That pair made smooth jogging possible, and it also set up the next bug
 
 While I was jogging J1 with rapid taps on the controller, the arm kept turning on its own: about
 40° in about 2.8 seconds, until an unrelated command happened to end the motion. E-stop cleared it.
+
+It was scary the first time I watched it keep going in one direction. I thought the arm would tear
+itself apart. On some joints it stopped on its own, but I only let it get that far once or twice, to
+see whether it would. After that I slowly started triggering the runaway on purpose so I could
+diagnose it.
 
 The serial trace mode I had added the day before logs every line sent to and received from the
 arm, with timestamps and the name of the thread that read it. The trace showed what happened at 18:06:20.890 on
@@ -222,7 +234,11 @@ design to a step-by-step plan to test-driven code. I ran every hardware test on 
 The arm now calibrates on all six axes, jogs smoothly from an Xbox controller on Linux, and runs a
 full pick-and-place program.
 
-Next:
+If I did it again, I'd break the manual into sections and organize everything before starting. I
+think that would have saved me 10+ hours.
+
+I want students to take the arm further, by adding features or measuring its pose repeatability.
+Planned next steps:
 
 - A repeatability test against Annin's 0.25 mm spec, using a simplified ISO 9283 method: five
   poses, 30 cycles, then one added variable (speed).

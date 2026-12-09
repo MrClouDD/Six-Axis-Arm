@@ -42,7 +42,7 @@ description: >-
       <div class="card-body">
         <h3>The build</h3>
         <p>I assembled and commissioned all six joints, the motors, the sensors and the wiring
-        harness, one joint at a time, in about 100 hours. It was my first robot build.</p>
+        harness, one joint at a time, in about 100 hours. It was my first robot arm.</p>
         <a class="card-link" href="{{ '/story/' | relative_url }}#the-build">Read more →</a>
       </div>
     </article>
@@ -77,6 +77,8 @@ description: >-
       <p>Ajitesh Sandhu, Department of Mathematics, Georgia Gwinnett College. Advisor: Dr. Keith
       Erickson. Presented at the 27th CREATES Conference. Funded by the STEC x500 minigrant and the
       STEC 4500 grant.</p>
+      <p>Before the arm, I built a self-balancing robot with Dr. Erickson and wrote its PID controller
+      myself.</p>
       <p><a href="https://github.com/MrClouDD">GitHub</a></p>
     </div>
   </div>
