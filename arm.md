@@ -1,19 +1,21 @@
 ---
-title: Engineering story
+title: The arm
 nav_order: 2
 layout: showcase
-permalink: /story/
+permalink: /arm/
 ---
 
-# Engineering story
+# The arm
 {: .no_toc }
 
 The AR4 MK5 is an open-source, desktop-sized six-axis robot arm designed by Chris Annin of Annin
-Robotics. I built one for Georgia Gwinnett College from its parts, commissioned it, and then
-rebuilt part of its control software.
+Robotics. I built one for Georgia Gwinnett College as a STEC 4500 undergraduate research project
+with Dr. Erickson, after two [smaller robots]({{ '/earlier-robots/' | relative_url }}). I assembled
+it from parts, commissioned it, and then rebuilt part of its control software.
 
-I built it as a STEC 4500 undergraduate research project with Dr. Erickson, after two
-[smaller robots]({{ '/earlier-robots/' | relative_url }}).
+<figure>
+  <img src="{{ '/assets/images/arm-back.jpg' | relative_url }}" alt="The finished arm on its lab bench, seen from behind" style="max-height: 480px;">
+</figure>
 
 <details open markdown="block">
   <summary>Contents</summary>
@@ -43,22 +45,9 @@ Grab A Robot FANUC price guide (2026).
 GGC paid about $2,000 per arm. The kits came to about $2,750, which covers most of a second arm.
 Tools and supplies can be reused, so I didn't count them.
 
-### Six axes, like a human arm
+## Hardware
 
-| Joint | Human analogue | Motion |
-|:--|:--|:--|
-| J1 | Turning at the waist | Swings the arm |
-| J2 | Shoulder | Raises the arm |
-| J3 | Elbow | Extends or retracts the reach |
-| J4 | Forearm roll | Rolls the forearm |
-| J5 | Wrist bend, up and down | Tilts the gripper |
-| J6 | Wrist twist | Spins the gripper on its own axis |
-
-Roughly, J1 to J3 position the wrist and J4 to J6 orient the gripper. A human arm has only one
-twisting joint, the forearm, so J6 has no exact match. The AR4 MK5 manual on
-[Annin Robotics' site](https://www.anninrobotics.com) has a diagram of each joint's jog direction.
-
-## The build
+### The build
 
 The arm has an aluminum frame, with printed covers, spacers and mounts from the GGC Media Lab. Each
 joint is driven by a stepper motor with a gearbox and an encoder, and Hall-effect sensors and limit
@@ -87,7 +76,25 @@ Then each joint was commissioned using the checks in Chapter 8 of the manual:
   <figcaption>The commissioning loop, repeated until every joint reads zero at its home position.</figcaption>
 </figure>
 
-## How the arm is controlled
+### Four hardware faults
+
+<div class="photo-row">
+  <img src="{{ '/assets/images/fault-j2.jpg' | relative_url }}" alt="The J2 shoulder joint">
+  <img src="{{ '/assets/images/fault-j5.jpg' | relative_url }}" alt="The J5 wrist with its belt exposed">
+  <img src="{{ '/assets/images/fault-j6.jpg' | relative_url }}" alt="The J6 wrist shaft and the servo gripper mount">
+  <img src="{{ '/assets/images/fault-opto.jpg' | relative_url }}" alt="Stepper driver wiring with the OPTO jumper circled">
+</div>
+
+| Where | Problem | Fix |
+|:--|:--|:--|
+| **J2, shoulder** | The J2 Hall-effect sensor had no way to reach its magnet. The tension ring was in the wrong orientation. | Disassembled the joint and reinstalled it with the ring flipped. |
+| **J5, wrist bend** | The belt was very hard to install (tight by design). Then the limit switch did not trigger at the joint's far end. | Fitted the belt with steady force. Let the motor skip steps safely so the limit switch activates correctly. |
+| **J6, wrist rotation** | The shaft key was too large for the servo gripper. | Filed the key down by hand until the gripper fit. |
+| **Drivers, OPTO jumper** | J1 calibrated, but J2 through J6 would not. | Chris Annin pointed to the unplugged OPTO jumper. It carries the 3.3 V reference to every later driver. Once it was reconnected, all six axes calibrated. |
+
+## Software
+
+### How the arm is controlled
 
 Commands flow from a PC app to the arm's controllers over USB:
 
@@ -104,23 +111,7 @@ back to the Teensy.
   <img src="{{ '/assets/images/electronics-2.jpg' | relative_url }}" alt="Inside the electronics box: the stepper drivers and the Arduino Nano">
 </div>
 
-## Four hardware faults
-
-<div class="photo-row">
-  <img src="{{ '/assets/images/fault-j2.jpg' | relative_url }}" alt="The J2 shoulder joint">
-  <img src="{{ '/assets/images/fault-j5.jpg' | relative_url }}" alt="The J5 wrist with its belt exposed">
-  <img src="{{ '/assets/images/fault-j6.jpg' | relative_url }}" alt="The J6 wrist shaft and the servo gripper mount">
-  <img src="{{ '/assets/images/fault-opto.jpg' | relative_url }}" alt="Stepper driver wiring with the OPTO jumper circled">
-</div>
-
-| Where | Problem | Fix |
-|:--|:--|:--|
-| **J2, shoulder** | The J2 Hall-effect sensor had no way to reach its magnet. The tension ring was in the wrong orientation. | Disassembled the joint and reinstalled it with the ring flipped. |
-| **J5, wrist bend** | The belt was very hard to install (tight by design). Then the limit switch did not trigger at the joint's far end. | Fitted the belt with steady force. Let the motor skip steps safely so the limit switch activates correctly. |
-| **J6, wrist rotation** | The shaft key was too large for the servo gripper. | Filed the key down by hand until the gripper fit. |
-| **Drivers, OPTO jumper** | J1 calibrated, but J2 through J6 would not. | Chris Annin pointed to the unplugged OPTO jumper. It carries the 3.3 V reference to every later driver. Once it was reconnected, all six axes calibrated. |
-
-## Smooth controller jogging on Linux
+### Smooth controller jogging on Linux
 
 "Jogging" means moving the arm by hand, joint by joint, with buttons or a game controller. Annin's
 Windows app reads an Xbox controller through the Windows XInput driver, so holding a stick moves the
@@ -139,7 +130,7 @@ The layer also reconnects automatically.
 The Windows code sends an open-ended jog instead: a start when you press and a stop when you
 release. That made smooth jogging possible. It also caused the next bug.
 
-## The runaway jog
+### The runaway jog
 
 While I was jogging J1 with rapid taps on the controller, the arm kept turning on its own: about
 40° in about 2.8 seconds, until an unrelated command happened to end the motion. E-stop cleared it.
@@ -160,7 +151,7 @@ arm, with timestamps and the name of the thread that read it. The trace showed w
   Under rapid input, the STOP overtakes its own START.</figcaption>
 </figure>
 
-## The fix: a keep-alive deadman
+### The fix: a keep-alive deadman
 
 The old protocol kept moving until something told it to stop, so one lost or late message could
 leave the arm running. I changed it so the arm moves only while it keeps hearing "still holding."
@@ -185,7 +176,7 @@ N taps forward and N taps back return a joint to within one motor step.
 One gap remains: if the Xbox controller is switched off mid-jog, the arm keeps moving briefly
 until Bluetooth reports the disconnect.
 
-## Three firmware bugs found on the arm
+### Three firmware bugs found on the arm
 
 Hardware testing turned up three older bugs in the original firmware. All three are fixed, and the
 fixed firmware (8.1.1) is flashed and tested on the arm.
@@ -204,7 +195,7 @@ fixed firmware (8.1.1) is flashed and tested on the arm.
 I also added a speed ramp: each jog starts at no more than 10 % speed and reaches full speed over
 its first eight jog slices (short motion segments). Without it, J1 stalled and lost 13.4° of steps when it started at 100 %.
 
-## How it was tested
+### How it was tested
 
 None of the 167 automated tests touch the real arm. The serial tests run against fake firmware on
 a pseudo-terminal. Before changing anything, I recorded exactly what the old code sent and

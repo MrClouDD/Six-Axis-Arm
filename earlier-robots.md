@@ -41,4 +41,4 @@ itself fast enough. It took months of work to get it balancing.
 ## Then the arm
 
 After the balancing robot, Dr. Erickson and I set up a STEC 4500 undergraduate research project for
-me to build a six-axis robot arm. [Read about the arm →]({{ '/story/' | relative_url }})
+me to build a six-axis robot arm. [Read about the arm →]({{ '/arm/' | relative_url }})

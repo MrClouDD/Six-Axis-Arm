@@ -29,7 +29,7 @@ the guide needs them, it links to Annin Robotics' own pages.
   counts after calibration, and an inverted positive soft-limit check).
 
 Chris Annin pointed to the unplugged OPTO jumper that stopped five joints from calibrating, as described in the
-[engineering story]({{ '/story/' | relative_url }}#four-hardware-faults).
+[arm page]({{ '/arm/' | relative_url }}#four-hardware-faults).
 
 ## Acknowledgments
 

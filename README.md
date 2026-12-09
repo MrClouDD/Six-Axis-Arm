@@ -3,12 +3,12 @@
 Source for the project site: **https://mrcloudd.github.io/six-axis-arm/**
 
 A six-axis robot arm built by hand from Annin Robotics' open-source AR4 MK5 design, as a research
-platform for Georgia Gwinnett College. The site has the engineering story and an operating guide
+platform for Georgia Gwinnett College. The site has a page on the arm, a page on earlier robots and an operating guide
 for students.
 
 ## Editing the site
 
-Pages are Markdown files (`index.md`, `story.md`, `credits.md`, `guide/`, `troubleshooting.md`).
+Pages are Markdown files (`index.md`, `arm.md`, `earlier-robots.md`, `credits.md`, `guide/`, `troubleshooting.md`).
 Edit them on GitHub or locally. GitHub Pages rebuilds the site on every push to `main`.
 
 ## Building and checking locally

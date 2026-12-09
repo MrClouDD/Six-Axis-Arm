@@ -12,6 +12,21 @@ published: false
 
 "Jogging" means moving the arm by hand. Start with a low speed.
 
+## The six joints
+
+| Joint | Human analogue | Motion |
+|:--|:--|:--|
+| J1 | Turning at the waist | Swings the arm |
+| J2 | Shoulder | Raises the arm |
+| J3 | Elbow | Extends or retracts the reach |
+| J4 | Forearm roll | Rolls the forearm |
+| J5 | Wrist bend, up and down | Tilts the gripper |
+| J6 | Wrist twist | Spins the gripper on its own axis |
+
+Roughly, J1 to J3 position the wrist and J4 to J6 orient the gripper. A human arm has only one
+twisting joint, the forearm, so J6 has no exact match. The AR4 MK5 manual on
+[Annin Robotics' site](https://www.anninrobotics.com) has a diagram of each joint's jog direction.
+
 ## Speed
 
 On the **Main Controls** tab, the **Motion** panel has the **Speed** setting in percent. Start at

@@ -18,7 +18,7 @@ description: >-
       research platform for Georgia Gwinnett College. When it turned 40° on its own during testing,
       I rewrote part of its control software so it stops whenever it loses contact.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="{{ '/story/' | relative_url }}">Engineering story</a>
+        <a class="btn btn-primary" href="{{ '/arm/' | relative_url }}">The arm</a>
         <a class="btn btn-ghost" href="{{ '/guide/' | relative_url }}">Operating guide</a>
       </div>
     </div>
@@ -43,7 +43,7 @@ description: >-
         <h3>The build</h3>
         <p>I assembled and commissioned all six joints, the motors, the sensors and the wiring
         harness, one joint at a time, in about 100 hours. It was my first robot arm.</p>
-        <a class="card-link" href="{{ '/story/' | relative_url }}#the-build">Read more →</a>
+        <a class="card-link" href="{{ '/arm/' | relative_url }}#the-build">Read more →</a>
       </div>
     </article>
     <article class="card">
@@ -53,7 +53,7 @@ description: >-
         <p>Four faults, from a shoulder tension ring installed backwards to a wrist limit switch that
         wouldn't trigger. When five joints wouldn't calibrate, a pointer from Chris Annin led to one
         unplugged jumper that every later motor driver depends on.</p>
-        <a class="card-link" href="{{ '/story/' | relative_url }}#four-hardware-faults">Read more →</a>
+        <a class="card-link" href="{{ '/arm/' | relative_url }}#four-hardware-faults">Read more →</a>
       </div>
     </article>
     <article class="card">
@@ -63,7 +63,7 @@ description: >-
         <p>I brought smooth Xbox-controller jogging to Linux, then found a timing race that let the
         arm keep turning about 40° on its own. I replaced the protocol with a keep-alive "deadman":
         the arm moves only while it keeps hearing that the stick is held.</p>
-        <a class="card-link" href="{{ '/story/' | relative_url }}#the-runaway-jog">Read more →</a>
+        <a class="card-link" href="{{ '/arm/' | relative_url }}#the-runaway-jog">Read more →</a>
       </div>
     </article>
   </div>

@@ -28,7 +28,7 @@ class Credit(unittest.TestCase):
         self.assertNotIn("I traced it to one unplugged jumper", home)
         self.assertIn("pointer from Chris Annin", home)
         self.assertIn("Chris Annin pointed to", flat(read("credits.md")))
-        self.assertIn("Chris Annin pointed to the unplugged OPTO jumper", flat(read("story.md")))
+        self.assertIn("Chris Annin pointed to the unplugged OPTO jumper", flat(read("arm.md")))
 
     def test_credits_photo_claim_is_scoped(self):
         credits = flat(read("credits.md"))
@@ -41,17 +41,17 @@ class Credit(unittest.TestCase):
 
 class Accuracy(unittest.TestCase):
     def test_ramp_is_in_jog_slices(self):
-        story = flat(read("story.md"))
+        story = flat(read("arm.md"))
         self.assertNotIn("eight steps", story)
         self.assertIn("eight jog slices", story)
 
     def test_serial_trace_told_right(self):
-        story = flat(read("story.md"))
+        story = flat(read("arm.md"))
         self.assertNotIn("the thread that sent it", story)
         self.assertIn("I had added the day before", story)
 
     def test_no_overbroad_claims(self):
-        home, story = flat(read("index.md")), flat(read("story.md"))
+        home, story = flat(read("index.md")), flat(read("arm.md"))
         self.assertNotIn("comparable industrial arm", home)
         self.assertNotIn("jogging safe", home)
         self.assertNotIn("The 167 automated tests run against fake firmware", story)
@@ -87,4 +87,18 @@ class Structure(unittest.TestCase):
             self.assertIn(text, page)
 
     def test_story_has_no_earlier_robots(self):
-        self.assertNotIn("Runt Rover", read("story.md"))
+        self.assertNotIn("Runt Rover", read("arm.md"))
+
+    def test_no_story_links(self):
+        for rel in ("index.md", "credits.md", "earlier-robots.md", "_includes/topbar.html"):
+            self.assertNotIn("'/story/'", read(rel), rel)
+
+    def test_arm_page_sections(self):
+        headings = [line.lstrip("#").strip() for line in read("arm.md").splitlines()
+                    if line.startswith("#")]
+        order = ["Hardware", "The build", "Four hardware faults", "Software", "The runaway jog"]
+        self.assertEqual([h for h in headings if h in order], order)
+
+    def test_joints_table_in_guide(self):
+        self.assertIn("Human analogue", read("guide/jog.md"))
+        self.assertNotIn("Human analogue", read("arm.md"))
